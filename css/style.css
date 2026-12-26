@@ -1,0 +1,1047 @@
+/* ============ Базовые настройки ============ */
+* {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============ Кастомные скроллбары ============ */
+.custom-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 999px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+/* ============ Карточки игр ============ */
+.game-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 150px;
+  border-radius: 16px;
+  padding: 14px;
+  color: #fff;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.game-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.25);
+}
+
+.game-card.active {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.game-card .game-emoji {
+  font-size: 34px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+.game-card .game-deco {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+/* ============ Карточки товаров ============ */
+.product-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  animation: cardIn 0.35s ease both;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.16);
+  border-color: #dbeafe;
+}
+
+.product-card:hover .product-cover img {
+  transform: scale(1.06);
+}
+
+.product-cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.product-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  display: block;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============ Бейджи и стикеры ============ */
+.game-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.discount-sticker {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+  transform: rotate(3deg);
+}
+
+.discount-sticker.violet {
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+}
+
+/* ============ Чипсы фильтров ============ */
+.chip {
+  background: #f1f5f9;
+  border-color: transparent;
+  color: #475569;
+}
+
+.chip:hover {
+  background: #e2e8f0;
+}
+
+.chip.active {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border-color: #2563eb;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+}
+
+/* ============ Пилюли категорий ============ */
+.cat-pill {
+  flex: 0 0 auto;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.cat-pill:hover {
+  border-color: #93c5fd;
+  color: #2563eb;
+}
+
+.cat-pill.active {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border-color: #2563eb;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+/* ============ Модальные окна ============ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-panel {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.3);
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalIn 0.28s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(241, 245, 249, 0.9);
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+  transform: rotate(90deg);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============ Формы ============ */
+/* ============ Чат ============ */
+.chat-bubble {
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  animation: bubbleIn 0.25s ease;
+  word-break: break-word;
+}
+
+@keyframes bubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-bubble.seller {
+  background: #f1f5f9;
+  color: #1e293b;
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+}
+
+.chat-bubble.user {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  align-self: flex-end;
+}
+
+.chat-bubble.system {
+  background: transparent;
+  color: #94a3b8;
+  font-size: 12px;
+  align-self: center;
+  text-align: center;
+}
+
+.secret-block {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #4ade80;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  border: 1px solid #334155;
+  user-select: all;
+}
+
+/* ============ Подсказки поиска ============ */
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.suggestion-item:hover {
+  background: #f1f5f9;
+}
+
+/* ============ Тост ============ */
+.toast-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 16px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.35);
+  animation: toastIn 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+  max-width: 340px;
+}
+
+.toast-item.success { background: linear-gradient(135deg, #16a34a, #15803d); }
+.toast-item.error { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ============ Звёзды рейтинга ============ */
+.star-btn {
+  font-size: 28px;
+  color: #cbd5e1;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.star-btn:hover {
+  transform: scale(1.2);
+}
+
+.star-btn.active {
+  color: #f59e0b;
+}
+
+/* ============ Способ оплаты ============ */
+.pay-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pay-option:hover {
+  border-color: #93c5fd;
+}
+
+.pay-option.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* ============ Стиль обложки (форма продажи) ============ */
+.cover-style {
+  width: 56px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.cover-style:hover {
+  transform: scale(1.08);
+}
+
+.cover-style.active {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* ============ Прочее ============ */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-pill.paid {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.status-pill.done {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: pulse 1.4s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #f1f5f9;
+  border: 1px solid transparent;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.form-input:focus {
+  background: #fff;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.instant-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fef9c3;
+  color: #a16207;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ============ Аватар продавца ============ */
+.seller-avatar {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.online-dot {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #22c55e;
+  border: 2px solid #fff;
+}
+
+/* ============ Кнопка «избранное» на карточке ============ */
+.fav-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+
+.fav-btn:hover {
+  transform: scale(1.12);
+  color: #f43f5e;
+}
+
+.fav-btn.active {
+  color: #f43f5e;
+}
+
+.fav-btn.active svg {
+  fill: #f43f5e;
+  stroke: #f43f5e;
+  animation: heartPop 0.35s ease;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* ============ Строка продавца (кликабельная) ============ */
+.seller-row {
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background 0.15s ease;
+}
+
+.seller-row:hover {
+  background: #f1f5f9;
+}
+
+/* ============ Кнопка «Избранное» в шапке ============ */
+#favBtn.active {
+  background: #ffe4e6;
+}
+
+#favBtn.active svg {
+  fill: #f43f5e;
+  stroke: #f43f5e;
+}
+
+/* ============ Вкладки кошелька ============ */
+.wallet-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 16px;
+  background: #f1f5f9;
+}
+
+.wallet-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.wallet-tab:hover {
+  color: #334155;
+}
+
+.wallet-tab.active {
+  background: #fff;
+  color: #2563eb;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+/* ============ История операций ============ */
+.tx-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+}
+
+.tx-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.tx-pos { color: #16a34a; }
+.tx-neg { color: #dc2626; }
+
+/* ============ Кабинет продавца ============ */
+.stat-card {
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+.my-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid #f1f5f9;
+  background: #fff;
+  transition: border-color 0.2s ease;
+}
+
+.my-item:hover {
+  border-color: #dbeafe;
+}
+
+.my-item.inactive {
+  opacity: 0.65;
+}
+
+.status-toggle {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.status-toggle.on {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-toggle.off {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.status-toggle:hover {
+  filter: brightness(0.96);
+}
+
+/* ============ Промокод ============ */
+.promo-plaque {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-size: 13px;
+  font-weight: 600;
+  animation: bubbleIn 0.25s ease;
+}
+
+.promo-plaque .promo-reset {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(4, 120, 87, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.promo-plaque .promo-reset:hover {
+  background: rgba(4, 120, 87, 0.25);
+}
+
+/* ============ Пузырь покупателя в чате ============ */
+.chat-bubble.buyer {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+}
+
+/* ============ Тёмная тема (Playerok Dark) ============ */
+html.dark body {
+  background-color: #0F172A !important;
+  color: #E2E8F0;
+}
+
+html.dark header,
+html.dark footer {
+  background-color: #1E293B !important;
+  border-color: #334155 !important;
+}
+
+html.dark .bg-white\/90 {
+  background-color: rgba(30, 41, 59, 0.9) !important;
+}
+
+html.dark .bg-white {
+  background-color: #1E293B !important;
+}
+
+html.dark .bg-slate-100 {
+  background-color: #334155 !important;
+}
+
+html.dark .bg-slate-50 {
+  background-color: #273449 !important;
+}
+
+html.dark .bg-slate-800 {
+  background-color: #475569 !important;
+}
+
+html.dark .hover\:bg-slate-200:hover {
+  background-color: #475569 !important;
+}
+
+html.dark .hover\:bg-blue-50:hover {
+  background-color: #334155 !important;
+}
+
+html.dark .hover\:bg-emerald-100:hover {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+}
+
+html.dark .border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+html.dark .text-emerald-700 {
+  color: #34d399 !important;
+}
+
+html.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+}
+
+html.dark .bg-amber-50\/40 {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+}
+
+html.dark .bg-emerald-50\/40 {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200 {
+  border-color: #334155 !important;
+}
+
+html.dark .text-slate-900 { color: #F8FAFC !important; }
+html.dark .text-slate-800 { color: #F1F5F9 !important; }
+html.dark .text-slate-700 { color: #E2E8F0 !important; }
+html.dark .text-slate-600 { color: #CBD5E1 !important; }
+html.dark .text-slate-500 { color: #94A3B8 !important; }
+html.dark .text-slate-400 { color: #64748B !important; }
+html.dark .text-\[\#2563EB\] { color: #60A5FA !important; }
+html.dark .text-emerald-600 { color: #34d399 !important; }
+html.dark .text-amber-600 { color: #fbbf24 !important; }
+
+html.dark .modal-panel {
+  background: #1E293B;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+html.dark .modal-close {
+  background: rgba(51, 65, 85, 0.9);
+  color: #CBD5E1;
+}
+
+html.dark .modal-close:hover {
+  background: #475569;
+  color: #F8FAFC;
+}
+
+html.dark .product-card {
+  background: #1E293B;
+  border-color: #334155;
+}
+
+html.dark .product-card:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .cat-pill {
+  background: #1E293B;
+  border-color: #334155;
+  color: #CBD5E1;
+}
+
+html.dark .cat-pill:hover {
+  border-color: #3b82f6;
+  color: #60A5FA;
+}
+
+html.dark .chip {
+  background: #334155;
+  color: #CBD5E1;
+}
+
+html.dark .chip:hover {
+  background: #475569;
+}
+
+html.dark .form-input {
+  background: #0F172A;
+  color: #E2E8F0;
+}
+
+html.dark .form-input:focus {
+  background: #0F172A;
+  border-color: #3b82f6;
+}
+
+html.dark .form-input::placeholder {
+  color: #64748B;
+}
+
+html.dark .form-label {
+  color: #94A3B8;
+}
+
+html.dark .wallet-tabs {
+  background: #0F172A;
+}
+
+html.dark .wallet-tab {
+  color: #94A3B8;
+}
+
+html.dark .wallet-tab.active {
+  background: #334155;
+  color: #60A5FA;
+  box-shadow: none;
+}
+
+html.dark .tx-item {
+  background: #273449;
+  border-color: #334155;
+}
+
+html.dark .stat-card {
+  background: #273449;
+  border-color: #334155;
+}
+
+html.dark .my-item {
+  background: #273449;
+  border-color: #334155;
+}
+
+html.dark .my-item:hover {
+  border-color: #3b82f6;
+}
+
+html.dark .status-toggle.on {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+}
+
+html.dark .status-toggle.off {
+  background: #334155;
+  color: #94A3B8;
+}
+
+html.dark .promo-plaque {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+html.dark .chat-bubble.buyer {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93C5FD;
+}
+
+html.dark .chat-bubble.\!bg-violet-50 {
+  background: rgba(139, 92, 246, 0.2) !important;
+  color: #C4B5FD !important;
+}
+
+html.dark .chat-scroll::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+html.dark .custom-scroll::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+html.dark .suggestion-item:hover {
+  background: #334155;
+}
+
+html.dark #searchSuggestions {
+  background: #1E293B;
+  border-color: #334155;
+}
+
+html.dark .pay-option {
+  border-color: #475569;
+  color: #CBD5E1;
+}
+
+html.dark .pay-option:hover {
+  border-color: #3b82f6;
+}
+
+html.dark .pay-option.active {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.15);
+  color: #93C5FD;
+}
+
+html.dark .status-pill.bg-blue-50 {
+  background: rgba(59, 130, 246, 0.18) !important;
+  color: #93C5FD !important;
+}
+
+html.dark .status-pill.bg-slate-100 {
+  background: #334155 !important;
+  color: #CBD5E1 !important;
+}
+
+html.dark .status-pill.bg-emerald-50 {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #4ade80 !important;
+}
+
+html.dark .status-pill.bg-amber-50 {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: #fbbf24 !important;
+}
+
+html.dark .instant-badge {
+  background: rgba(250, 204, 21, 0.18);
+  color: #fde047;
+}
+
+html.dark .online-dot {
+  border-color: #1E293B;
+}
+
+html.dark .seller-row:hover {
+  background: #334155;
+}
+
+html.dark #favBtn.active {
+  background: rgba(244, 63, 94, 0.2);
+}
+
+html.dark .fav-btn {
+  background: rgba(30, 41, 59, 0.92);
+  color: #94A3B8;
+}
+
+html.dark .toast-item {
+  background: #334155;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .toast-item.success {
+  background: linear-gradient(135deg, #15803d, #166534);
+}
+
+html.dark .toast-item.error {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+}
