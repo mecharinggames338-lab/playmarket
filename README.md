@@ -30,11 +30,22 @@ python -m http.server 8000
 
 Затем откройте http://localhost:8000
 
+Локальный сервер с no-cache-заголовками (порт 8765): `python server.py`.
+
+## Демо TechStore
+
+В репозитории лежит [`techstore.html`](techstore.html) — демо интернет-магазина гаджетов
+одним HTML-файлом (каталог, поиск, категории, корзина, оформление заказа; переехало сюда
+из gpu-particles-playground). Живое демо на GitHub Pages:
+<https://mecharinggames338-lab.github.io/playmarket/techstore.html>
+
 ## Структура проекта
 
 ```
 plak/
 ├── index.html      # разметка страницы и модальные окна
+├── techstore.html  # демо интернет-магазина TechStore (один файл)
+├── server.py       # локальный сервер с no-cache (порт 8765)
 ├── css/
 │   └── style.css   # пользовательские стили
 └── js/
